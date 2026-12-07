@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Roundtable Hub service",
+    "description": "Starts, inspects and stops the local Roundtable hub, and connects its room, message, task, lock and approval tools through MCP.",
+    "detail": "docs/DETAIL.md"
+  }
+}

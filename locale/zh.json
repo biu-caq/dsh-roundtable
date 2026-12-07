@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "圆桌 Hub 服务",
+    "description": "管本机圆桌 Hub 的启动、状态、停止和日志，并通过 MCP 接入房间、消息、任务、锁、审批这些协作工具。",
+    "detail": "docs/DETAIL.md"
+  }
+}

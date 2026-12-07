@@ -1,0 +1,64 @@
+{
+  "name": "dsh-roundtable",
+  "version": "1.7.0",
+  "private": false,
+  "type": "module",
+  "description": "在 DeepSeek Harness 里管理圆桌 Hub：启停状态日志、26 个协作 MCP 工具、会话绑定与主动唤醒。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "service.js",
+    "launcher.js",
+    "roundtable-cli.js",
+    "hermes-runner.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "selftest": "node selftest.js",
+    "selftest:wake": "node wake-selftest.js",
+    "selftest:hermes": "node hermes-selftest.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "roundtable",
+    "multi-agent",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/biu-caq/dsh-roundtable.git"
+  },
+  "homepage": "https://github.com/biu-caq/dsh-roundtable#readme",
+  "bugs": {
+    "url": "https://github.com/biu-caq/dsh-roundtable/issues"
+  },
+  "author": "biu"
+}

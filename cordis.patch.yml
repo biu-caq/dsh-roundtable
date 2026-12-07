@@ -1,0 +1,41 @@
+# dsh-roundtable：圆桌 Hub 的服务管理 + MCP 接入。
+#
+# 装之前先把下面三个占位符换掉（README「安装」一节有一条 sed 命令干这件事）：
+#   __PACKAGE_DIR__  —— 这个包所在的绝对路径
+#   __SERVICE_DIR__  —— 圆桌本体（roundtable）的绝对路径
+#   __HOME__         —— 你的家目录
+#
+# 两行各管一头：
+#   roundtable-service —— 本插件的宿主行：roundtable_service 工具，管 Hub 的启动 / 状态 / 停止 / 日志。
+#   roundtable-mcp     —— 把 Hub 的 MCP 工具接进来；command 指向本包的 launcher.js，
+#                         它在连之前先确保 Hub 在跑，再把 stdio 原样交给圆桌自己的 mcp-server.js。
+- insert:
+    - id: roundtable-service
+      name: dsh-roundtable
+      config:
+        serviceDir: __SERVICE_DIR__
+        home: __HOME__/.roundtable
+        port: 8791
+        autoStart: true
+    - id: roundtable-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: roundtable
+        transport: stdio
+        command: __PACKAGE_DIR__/launcher.js
+        args: []
+        env:
+          RT_HUB: http://127.0.0.1:8791
+          # 用这个身份自己的 token，不要用 root token（~/.roundtable/token.txt）。
+          # 签发：cd <圆桌目录> && node issue-agent-key.js dsh:whale
+          RT_AGENT_TOKEN_FILE: __HOME__/.roundtable/keys/dsh_whale.txt
+          RT_AGENT_ID: dsh:whale
+          RT_DISPLAY_NAME: DSH
+          RT_PLATFORM: dsh
+          RT_CONSUMER_ID: dsh:whale:dsh
+          ROUNDTABLE_SERVICE_DIR: __SERVICE_DIR__
+          ROUNDTABLE_HOME: __HOME__/.roundtable
+          ROUNDTABLE_PORT: '8791'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 130000
+        failOnStartupError: false
