@@ -8,7 +8,7 @@
  * 数据全从 host 半边 /x-roundtable 取，这里不落盘、不碰 token。
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-roundtable',
+  id: 'dsh-roundtable',
   factory(require) {
     const React = require('react')
     const h = React.createElement
